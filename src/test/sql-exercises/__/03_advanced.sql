@@ -64,8 +64,8 @@ FROM (SELECT DISTINCT g.country,
                       h.name,
                       h.born,
                       h.died,
-                      h.died - h.born                                                    AS age,
-                      RANK() OVER (PARTITION BY g.country ORDER BY h.died - h.born DESC) AS place
+                      h.died - h.born AS age,
+                      RANK()             OVER (PARTITION BY g.country ORDER BY h.died - h.born DESC) AS place
       FROM office g
                JOIN head h ON h.country = g.country
       WHERE h.died IS NOT NULL)
@@ -85,8 +85,7 @@ FROM head p
     AND COALESCE(m.term_end, '9999-12-31') >= p.term_start
          JOIN office mg ON mg.country = m.country AND mg.head_kind = 'PRIME_MINISTER'
 GROUP BY p.country, p.term_start
-ORDER BY prime_ministers DESC, p.term_start ASC, p.country ASC
-LIMIT 10
+ORDER BY prime_ministers DESC, p.term_start ASC, p.country ASC LIMIT 10
 ;
 
 
@@ -132,10 +131,9 @@ ORDER BY decade ASC
 -- ROW_NUMBER numbers the lengths, COUNT(*) OVER gives the count n, and the middle rows are (n + 1) / 2 and (n + 2) / 2
 -- in integer division, one row when n is odd.
 WITH lengths AS (SELECT country,
-                        julianday(term_end) - julianday(term_start)                     AS days,
-                        ROW_NUMBER() OVER (PARTITION BY country
-                            ORDER BY julianday(term_end) - julianday(term_start)) AS rn,
-                        COUNT(*) OVER (PARTITION BY country)                            AS n
+                        julianday(term_end) - julianday(term_start) AS days,
+                        ROW_NUMBER()                                   OVER (PARTITION BY country
+                            ORDER BY julianday(term_end) - julianday(term_start)) AS rn, COUNT(*) OVER (PARTITION BY country)                            AS n
                  FROM head
                  WHERE term_end IS NOT NULL)
 SELECT g.country, g.head_title, l.n AS terms, CAST(AVG(l.days) AS INTEGER) AS median_days

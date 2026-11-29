@@ -30,7 +30,7 @@
 -- ------------------------------------------------------------------------ HOG_HEAD_I_01 The longest terms of a country
 -- For one country, each term with its length in days, longest first; the incumbent's term runs to today.
 SELECT *,
-       CAST(julianday(COALESCE(term_end, date('now'))) - julianday(term_start) AS INTEGER) AS days
+       CAST(julianday(COALESCE(term_end, date ('now'))) - julianday(term_start) AS INTEGER) AS days
 FROM head
 WHERE country = :country
 ORDER BY days DESC, term_start ASC
@@ -91,8 +91,7 @@ ORDER BY decade ASC
 SELECT *,
        CASE WHEN first_rn <= :n THEN 'first' ELSE 'latest' END AS which
 FROM (SELECT h.*,
-             ROW_NUMBER() OVER (PARTITION BY country ORDER BY term_start ASC)  AS first_rn,
-             ROW_NUMBER() OVER (PARTITION BY country ORDER BY term_start DESC) AS latest_rn
+             ROW_NUMBER() OVER (PARTITION BY country ORDER BY term_start ASC)  AS first_rn, ROW_NUMBER() OVER (PARTITION BY country ORDER BY term_start DESC) AS latest_rn
       FROM head AS h)
 WHERE first_rn <= :n
    OR latest_rn <= :n
@@ -104,7 +103,10 @@ ORDER BY country ASC, term_start ASC
 -- Per country, its first two terms, the earlier first. Terms, not persons: a head whose first two terms were
 -- consecutive appears twice. term_start is NOT NULL and distinct within a country, so the numbering has no ties.
 SELECT country, name, term_start, term_end
-FROM (SELECT country, name, term_start, term_end,
+FROM (SELECT country,
+             name,
+             term_start,
+             term_end,
              ROW_NUMBER() OVER (PARTITION BY country ORDER BY term_start ASC) AS first_rn
       FROM head)
 WHERE first_rn <= 2
@@ -118,7 +120,7 @@ ORDER BY country ASC, term_start ASC
 SELECT country, name, terms
 FROM (SELECT country,
              name,
-             COUNT(*)                                                                             AS terms,
+             COUNT(*) AS  terms,
              ROW_NUMBER() OVER (PARTITION BY country ORDER BY COUNT(*) DESC, MIN(term_start) ASC) AS place
       FROM head
       GROUP BY country, name
@@ -139,8 +141,8 @@ WITH totals AS (SELECT country,
                 WHERE term_end IS NOT NULL
                 GROUP BY country, party),
      placed AS (SELECT *,
-                       ROUND(100.0 * days / NULLIF(SUM(days) OVER (PARTITION BY country), 0), 1) AS tenure_share,
-                       ROW_NUMBER() OVER (PARTITION BY country ORDER BY days DESC, party ASC)    AS place
+                       ROUND(100.0 * days / NULLIF(SUM(days) OVER(PARTITION BY country), 0), 1) AS tenure_share,
+                       ROW_NUMBER()                                                                OVER (PARTITION BY country ORDER BY days DESC, party ASC)    AS place
                 FROM totals)
 SELECT country, party, tenure_share
 FROM placed
@@ -192,8 +194,7 @@ SELECT country,
 FROM head
 WHERE died IS NOT NULL
 GROUP BY country, name, died
-ORDER BY years_after DESC NULLS LAST, country ASC, name ASC
-LIMIT 10
+ORDER BY years_after DESC NULLS LAST, country ASC, name ASC LIMIT 10
 ;
 
 
@@ -203,7 +204,7 @@ LIMIT 10
 SELECT SUBSTR(term_start, 1, 4) AS year, COUNT(*) AS terms, COUNT(DISTINCT country) AS countries
 FROM head
 GROUP BY SUBSTR(term_start, 1, 4)
-HAVING COUNT(DISTINCT country) >= 4
+HAVING COUNT (DISTINCT country) >= 4
 ORDER BY year ASC
 ;
 

@@ -47,16 +47,16 @@ import java.util.Objects;
  * @see Head
  */
 @NamedQuery(name = "Office.selectAllByHeadKind",
-            query = """
-                    SELECT e
-                    FROM Office AS e
-                    WHERE e.headKind = :headKind
-                    ORDER BY e.country ASC""")
+        query = """
+                SELECT e
+                FROM Office AS e
+                WHERE e.headKind = :headKind
+                ORDER BY e.country ASC""")
 @NamedQuery(name = "Office.selectAll",
-            query = """
-                    SELECT e
-                    FROM Office AS e
-                    ORDER BY e.country ASC""")
+        query = """
+                SELECT e
+                FROM Office AS e
+                ORDER BY e.country ASC""")
 @Entity(name = "Office")
 @Table(name = "office")
 @Getter
@@ -92,11 +92,11 @@ public class Office {
     @Override
     public String toString() {
         return super.toString() + '{' +
-               "country=" + country +
-               ",headKind=" + headKind +
-               ",headTitle=" + headTitle +
-               ",numbering=" + numbering +
-               '}';
+                "country=" + country +
+                ",headKind=" + headKind +
+                ",headTitle=" + headTitle +
+                ",numbering=" + numbering +
+                '}';
     }
 
     @Override

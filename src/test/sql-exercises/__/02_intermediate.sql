@@ -31,7 +31,7 @@
 SELECT g.head_kind,
        COUNT(*)                                      AS terms,
        COUNT(DISTINCT g.country || ' ' || h.name)    AS persons,
-       CAST(AVG(julianday(COALESCE(h.term_end, date('now'))) -
+       CAST(AVG(julianday(COALESCE(h.term_end, date ('now'))) -
                 julianday(h.term_start)) AS INTEGER) AS average_days
 FROM office g
          JOIN head h ON h.country = g.country

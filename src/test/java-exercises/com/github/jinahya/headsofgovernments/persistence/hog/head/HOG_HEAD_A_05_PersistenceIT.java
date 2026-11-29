@@ -72,16 +72,16 @@ class HOG_HEAD_A_05_PersistenceIT {
                 .setParameter("name", "Donald Trump")
                 .getResultList());
         assertThat(rows(list.stream()
-                                .map(r -> {
-                                    final var h = (Head) r[0];
-                                    final var p = (Head) r[1];
-                                    final var s = (Head) r[2];
-                                    return new Object[]{h.getOffice().getCountry(),
-                                            h.getNumber(), h.getTermStart(), h.getTermEnd(),
-                                            p == null ? null : p.getName(),
-                                            s == null ? null : s.getName()};
-                                })
-                                .toList()))
+                .map(r -> {
+                    final var h = (Head) r[0];
+                    final var p = (Head) r[1];
+                    final var s = (Head) r[2];
+                    return new Object[]{h.getOffice().getCountry(),
+                            h.getNumber(), h.getTermStart(), h.getTermEnd(),
+                            p == null ? null : p.getName(),
+                            s == null ? null : s.getName()};
+                })
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 
@@ -93,42 +93,42 @@ class HOG_HEAD_A_05_PersistenceIT {
             final var h = cq.from(Head.class);
             final var p = h.join(Head.class, JoinType.LEFT);
             p.on(cb.equal(p.get(Head_.country), h.get(Head_.country)),
-                 cb.lessThan(p.get(Head_.termStart), h.get(Head_.termStart)));
+                    cb.lessThan(p.get(Head_.termStart), h.get(Head_.termStart)));
             final var s = h.join(Head.class, JoinType.LEFT);
             s.on(cb.equal(s.get(Head_.country), h.get(Head_.country)),
-                 cb.greaterThan(s.get(Head_.termStart), h.get(Head_.termStart)));
+                    cb.greaterThan(s.get(Head_.termStart), h.get(Head_.termStart)));
             final var previous = cq.subquery(String.class);
             final var p2 = previous.from(Head.class);
             previous.select(cb.greatest(p2.get(Head_.termStart)))
                     .where(cb.equal(p2.get(Head_.country), h.get(Head_.country)),
-                           cb.lessThan(p2.get(Head_.termStart), h.get(Head_.termStart)));
+                            cb.lessThan(p2.get(Head_.termStart), h.get(Head_.termStart)));
             final var next = cq.subquery(String.class);
             final var s2 = next.from(Head.class);
             next.select(cb.least(s2.get(Head_.termStart)))
                     .where(cb.equal(s2.get(Head_.country), h.get(Head_.country)),
-                           cb.greaterThan(s2.get(Head_.termStart), h.get(Head_.termStart)));
+                            cb.greaterThan(s2.get(Head_.termStart), h.get(Head_.termStart)));
             cq.select(cb.array(h, p, s))
                     .where(cb.equal(h.get(Head_.name), cb.parameter(String.class, "name")),
-                           cb.or(cb.isNull(p.get(Head_.termStart)),
-                                 cb.equal(p.get(Head_.termStart), previous)),
-                           cb.or(cb.isNull(s.get(Head_.termStart)),
-                                 cb.equal(s.get(Head_.termStart), next)))
+                            cb.or(cb.isNull(p.get(Head_.termStart)),
+                                    cb.equal(p.get(Head_.termStart), previous)),
+                            cb.or(cb.isNull(s.get(Head_.termStart)),
+                                    cb.equal(s.get(Head_.termStart), next)))
                     .orderBy(cb.asc(h.get(Head_.country)), cb.asc(h.get(Head_.termStart)));
             return em.createQuery(cq)
                     .setParameter("name", "Donald Trump")
                     .getResultList();
         });
         assertThat(rows(list.stream()
-                                .map(r -> {
-                                    final var h = (Head) r[0];
-                                    final var p = (Head) r[1];
-                                    final var s = (Head) r[2];
-                                    return new Object[]{h.getOffice().getCountry(),
-                                            h.getNumber(), h.getTermStart(), h.getTermEnd(),
-                                            p == null ? null : p.getName(),
-                                            s == null ? null : s.getName()};
-                                })
-                                .toList()))
+                .map(r -> {
+                    final var h = (Head) r[0];
+                    final var p = (Head) r[1];
+                    final var s = (Head) r[2];
+                    return new Object[]{h.getOffice().getCountry(),
+                            h.getNumber(), h.getTermStart(), h.getTermEnd(),
+                            p == null ? null : p.getName(),
+                            s == null ? null : s.getName()};
+                })
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 

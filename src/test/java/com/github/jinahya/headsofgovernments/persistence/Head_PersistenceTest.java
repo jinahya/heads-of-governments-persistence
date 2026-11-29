@@ -152,9 +152,9 @@ class Head_PersistenceTest {
                     root.fetch(Head_.office);
                     query.select(root)
                             .where(builder.equal(root.get(Head_.country),
-                                                 HEAD_ID_FIRST.country()),
-                                   builder.equal(root.get(Head_.termStart),
-                                                 HEAD_ID_FIRST.termStart()));
+                                            HEAD_ID_FIRST.country()),
+                                    builder.equal(root.get(Head_.termStart),
+                                            HEAD_ID_FIRST.termStart()));
                     try {
                         return em.createQuery(query).getSingleResult();
                     } finally {
@@ -405,7 +405,7 @@ class Head_PersistenceTest {
 
         @DisplayName(
                 "SELECT e.office, MIN(e.termStart), MAX(e.termStart) FROM Head AS e GROUP BY e" +
-                ".office")
+                        ".office")
         @Nested
         class MinMaxTermStartGroupByOfficeTest {
 
@@ -441,7 +441,7 @@ class Head_PersistenceTest {
                     final var office = root.get(Head_.office);
                     final var termStart = root.get(Head_.termStart);
                     query.select(builder.array(office, builder.least(termStart),
-                                               builder.greatest(termStart)))
+                                    builder.greatest(termStart)))
                             .groupBy(office);
                     return em.createQuery(query).getResultList();
                 });

@@ -84,7 +84,7 @@ class HOG_HEAD_I_04_PersistenceIT {
             final var terms = cb.count(h);
             cq.select(cb.array(h.get(Head_.party), terms, cb.countDistinct(h.get(Head_.name))))
                     .where(cb.equal(h.get(Head_.country),
-                                    cb.parameter(String.class, "country")))
+                            cb.parameter(String.class, "country")))
                     .groupBy(h.get(Head_.party))
                     .orderBy(cb.desc(terms), cb.asc(h.get(Head_.party)));
             return em.createQuery(cq)

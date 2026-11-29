@@ -71,13 +71,13 @@ class HOG_HEAD_I_17_PersistenceIT {
                 )
                 .getResultList());
         assertThat(rows(list.stream()
-                                .map(r -> {
-                                    final var h = (Head) r[0];
-                                    return new Object[]{h.getOffice().getCountry(),
-                                            h.getNumber(), h.getName(), h.getTermStart(),
-                                            r[1]};
-                                })
-                                .toList()))
+                .map(r -> {
+                    final var h = (Head) r[0];
+                    return new Object[]{h.getOffice().getCountry(),
+                            h.getNumber(), h.getName(), h.getTermStart(),
+                            r[1]};
+                })
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 
@@ -103,13 +103,13 @@ class HOG_HEAD_I_17_PersistenceIT {
                     .getResultList();
         });
         assertThat(rows(list.stream()
-                                .map(r -> {
-                                    final var h = (Head) r[0];
-                                    return new Object[]{h.getOffice().getCountry(),
-                                            h.getNumber(), h.getName(), h.getTermStart(),
-                                            r[1]};
-                                })
-                                .toList()))
+                .map(r -> {
+                    final var h = (Head) r[0];
+                    return new Object[]{h.getOffice().getCountry(),
+                            h.getNumber(), h.getName(), h.getTermStart(),
+                            r[1]};
+                })
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 

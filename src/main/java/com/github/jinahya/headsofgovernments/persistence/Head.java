@@ -54,45 +54,45 @@ import java.util.Optional;
  * @see Office
  */
 @NamedQuery(name = "Head.selectAllByOfficeAndDiedNullOrLessThan",
-            query = """
-                    SELECT e
-                    FROM Head AS e
-                    WHERE e.office = :office
-                      AND (e.died IS NULL OR e.died < :diedMaxExclusive)
-                    ORDER BY e.died DESC NULLS FIRST""")
+        query = """
+                SELECT e
+                FROM Head AS e
+                WHERE e.office = :office
+                  AND (e.died IS NULL OR e.died < :diedMaxExclusive)
+                ORDER BY e.died DESC NULLS FIRST""")
 @NamedQuery(name = "Head.selectAllByOfficeAndBornGreaterThanOrEqualTo",
-            query = """
-                    SELECT e
-                    FROM Head AS e
-                    WHERE e.office = :office
-                      AND e.born >= :bornMinInclusive
-                    ORDER BY e.born ASC""")
+        query = """
+                SELECT e
+                FROM Head AS e
+                WHERE e.office = :office
+                  AND e.born >= :bornMinInclusive
+                ORDER BY e.born ASC""")
 @NamedQuery(name = "Head.selectAllByOfficeAndTermEndNullOrLessThan",
-            query = """
-                    SELECT e
-                    FROM Head AS e
-                    WHERE e.office = :office
-                      AND (e.termEnd IS NULL OR e.termEnd < :termEndMaxExclusive)
-                    ORDER BY e.termEnd DESC NULLS FIRST""")
+        query = """
+                SELECT e
+                FROM Head AS e
+                WHERE e.office = :office
+                  AND (e.termEnd IS NULL OR e.termEnd < :termEndMaxExclusive)
+                ORDER BY e.termEnd DESC NULLS FIRST""")
 @NamedQuery(name = "Head.selectAllByOfficeAndTermStartGreaterThanOrEqualTo",
-            query = """
-                    SELECT e
-                    FROM Head AS e
-                    WHERE e.office = :office
-                      AND e.termStart >= :termStartMinInclusive
-                    ORDER BY e.termStart ASC""")
+        query = """
+                SELECT e
+                FROM Head AS e
+                WHERE e.office = :office
+                  AND e.termStart >= :termStartMinInclusive
+                ORDER BY e.termStart ASC""")
 @NamedQuery(name = "Head.selectAllByOfficeOrderByTermStartDesc",
-            query = """
-                    SELECT e
-                    FROM Head AS e
-                    WHERE e.office = :office
-                    ORDER BY e.termStart DESC""")
+        query = """
+                SELECT e
+                FROM Head AS e
+                WHERE e.office = :office
+                ORDER BY e.termStart DESC""")
 @NamedQuery(name = "Head.selectAllByOfficeOrderByNumberAsc",
-            query = """
-                    SELECT e
-                    FROM Head AS e
-                    WHERE e.office = :office
-                    ORDER BY e.number ASC""")
+        query = """
+                SELECT e
+                FROM Head AS e
+                WHERE e.office = :office
+                ORDER BY e.number ASC""")
 @IdClass(HeadId.class)
 @Entity(name = "Head")
 @Table(name = "head")
@@ -144,15 +144,15 @@ public class Head {
     @Override
     public String toString() {
         return super.toString() + '{' +
-               "country=" + country +
-               ",number=" + number +
-               ",termStart=" + termStart +
-               ",termEnd=" + termEnd +
-               ",name=" + name +
-               ",party=" + party +
-               ",born=" + born +
-               ",died=" + died +
-               '}';
+                "country=" + country +
+                ",number=" + number +
+                ",termStart=" + termStart +
+                ",termEnd=" + termEnd +
+                ",name=" + name +
+                ",party=" + party +
+                ",born=" + born +
+                ",died=" + died +
+                '}';
     }
 
     @Override
@@ -161,7 +161,7 @@ public class Head {
             return false;
         }
         return Objects.equals(getCountry(), that.getCountry())
-               && Objects.equals(getTermStart(), that.getTermStart());
+                && Objects.equals(getTermStart(), that.getTermStart());
     }
 
     @Override
@@ -184,7 +184,7 @@ public class Head {
      * is not mapped.
      *
      * @return the value of {@code termStart} attribute as a {@link LocalDate}; {@code null} when
-     *         the attribute is {@code null}, as on a new instance.
+     * the attribute is {@code null}, as on a new instance.
      * @see LocalDate#parse(CharSequence)
      */
     @jakarta.persistence.Transient
@@ -206,7 +206,7 @@ public class Head {
      * is the typed view of it, and is not mapped.
      *
      * @return the value of {@code born} attribute as a {@link Year}; {@code null} when the
-     *         attribute is {@code null}, as on a new instance.
+     * attribute is {@code null}, as on a new instance.
      * @see Year#of(int)
      */
     @Transient
@@ -225,7 +225,7 @@ public class Head {
 
     @ManyToOne(targetEntity = Office.class, fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "country", referencedColumnName = "country", insertable = false,
-                updatable = false)
+            updatable = false)
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     private Office office;

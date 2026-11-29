@@ -81,8 +81,7 @@ ORDER BY term_start ASC, country ASC
 SELECT DISTINCT country, name, born
 FROM head
 WHERE died IS NULL
-ORDER BY born ASC, country ASC, name ASC
-LIMIT 10
+ORDER BY born ASC, country ASC, name ASC LIMIT 10
 ;
 
 
@@ -102,8 +101,7 @@ ORDER BY age DESC, country ASC, name ASC
 -- country.
 SELECT *
 FROM head
-ORDER BY term_start DESC, country ASC
-LIMIT 10
+ORDER BY term_start DESC, country ASC LIMIT 10
 ;
 
 
@@ -113,8 +111,8 @@ LIMIT 10
 SELECT *
 FROM head
 WHERE country = :country
-ORDER BY term_start ASC
-LIMIT 10 OFFSET 10
+ORDER BY term_start ASC LIMIT 10
+OFFSET 10
 ;
 
 

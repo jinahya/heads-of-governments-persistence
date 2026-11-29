@@ -43,8 +43,8 @@ class HOG_OFFICE_B_01_PersistenceIT {
 
     private static final List<List<Object>> EXPECTED = List.of(
             row("KR", "PRESIDENT", "대통령",
-                "대, one per election; a person re-elected keeps one line per term with " +
-                "consecutive numbers")
+                    "대, one per election; a person re-elected keeps one line per term with " +
+                            "consecutive numbers")
     );
 
     @Test
@@ -59,9 +59,9 @@ class HOG_OFFICE_B_01_PersistenceIT {
                 .setParameter("country", "kr")
                 .getResultList());
         assertThat(rows(list.stream()
-                                .map(o -> new Object[]{o.getCountry(), o.getHeadKind(),
-                                        o.getHeadTitle(), o.getNumbering()})
-                                .toList()))
+                .map(o -> new Object[]{o.getCountry(), o.getHeadKind(),
+                        o.getHeadTitle(), o.getNumbering()})
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 
@@ -73,15 +73,15 @@ class HOG_OFFICE_B_01_PersistenceIT {
             final var o = cq.from(Office.class);
             cq.select(o)
                     .where(cb.equal(o.get(Office_.country),
-                                    cb.upper(cb.parameter(String.class, "country"))));
+                            cb.upper(cb.parameter(String.class, "country"))));
             return em.createQuery(cq)
                     .setParameter("country", "kr")
                     .getResultList();
         });
         assertThat(rows(list.stream()
-                                .map(o -> new Object[]{o.getCountry(), o.getHeadKind(),
-                                        o.getHeadTitle(), o.getNumbering()})
-                                .toList()))
+                .map(o -> new Object[]{o.getCountry(), o.getHeadKind(),
+                        o.getHeadTitle(), o.getNumbering()})
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 

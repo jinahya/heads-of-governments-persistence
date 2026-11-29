@@ -44,21 +44,21 @@ class HOG_SCHEMA_I_02_PersistenceIT {
 
     private static final List<List<Object>> EXPECTED = List.of(
             row("FR", 31L, 25L, 25L,
-                "ordinal of the person by first election; a person re-elected has one line " +
-                "per term and keeps the same number on each"),
+                    "ordinal of the person by first election; a person re-elected has one line " +
+                            "per term and keeps the same number on each"),
             row("GB", 81L, 59L, 59L,
-                "ordinal of the person by first appointment; a person who served " +
-                "non-consecutive terms has one line per term and keeps the same number on " +
-                "each"),
+                    "ordinal of the person by first appointment; a person who served " +
+                            "non-consecutive terms has one line per term and keeps the same number on " +
+                            "each"),
             row("JP", 105L, 105L, 105L,
-                "代, one per appointment; a cabinet re-formed after a general election starts " +
-                "a new 代, so a person keeps one line per 代 with a new number on each"),
+                    "代, one per appointment; a cabinet re-formed after a general election starts " +
+                            "a new 代, so a person keeps one line per 代 with a new number on each"),
             row("KR", 21L, 21L, 21L,
-                "대, one per election; a person re-elected keeps one line per term with " +
-                "consecutive numbers"),
+                    "대, one per election; a person re-elected keeps one line per term with " +
+                            "consecutive numbers"),
             row("US", 47L, 47L, 47L,
-                "presidency number, one per non-consecutive presidency; a person returning " +
-                "after an absence gets a new number")
+                    "presidency number, one per non-consecutive presidency; a person returning " +
+                            "after an absence gets a new number")
     );
 
     @Test
@@ -74,12 +74,12 @@ class HOG_SCHEMA_I_02_PersistenceIT {
                 )
                 .getResultList());
         assertThat(rows(list.stream()
-                                .map(r -> {
-                                    final var g = (Office) r[0];
-                                    return new Object[]{g.getCountry(), r[1], r[2], r[3],
-                                            g.getNumbering()};
-                                })
-                                .toList()))
+                .map(r -> {
+                    final var g = (Office) r[0];
+                    return new Object[]{g.getCountry(), r[1], r[2], r[3],
+                            g.getNumbering()};
+                })
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 
@@ -91,19 +91,19 @@ class HOG_SCHEMA_I_02_PersistenceIT {
             final var g = cq.from(Office.class);
             final var h = g.join(Office_.heads);
             cq.select(cb.array(g, cb.count(h), cb.countDistinct(h.get(Head_.number)),
-                               cb.max(h.get(Head_.number))))
+                            cb.max(h.get(Head_.number))))
                     .groupBy(g)
                     .orderBy(cb.asc(g.get(Office_.country)));
             return em.createQuery(cq)
                     .getResultList();
         });
         assertThat(rows(list.stream()
-                                .map(r -> {
-                                    final var g = (Office) r[0];
-                                    return new Object[]{g.getCountry(), r[1], r[2], r[3],
-                                            g.getNumbering()};
-                                })
-                                .toList()))
+                .map(r -> {
+                    final var g = (Office) r[0];
+                    return new Object[]{g.getCountry(), r[1], r[2], r[3],
+                            g.getNumbering()};
+                })
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 

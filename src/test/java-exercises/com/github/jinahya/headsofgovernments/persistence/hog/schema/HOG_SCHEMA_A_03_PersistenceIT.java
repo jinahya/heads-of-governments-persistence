@@ -48,22 +48,22 @@ class HOG_SCHEMA_A_03_PersistenceIT {
             row("FR", "Emmanuel Macron", "2022-05-14", "KR", "대통령", "윤석열"),
             row("FR", "Emmanuel Macron", "2022-05-14", "US", "President", "Joe Biden"),
             row("GB", "Andy Burnham", "2026-07-20", "FR", "Président de la République",
-                "Emmanuel Macron"),
+                    "Emmanuel Macron"),
             row("GB", "Andy Burnham", "2026-07-20", "JP", "内閣総理大臣", "高市早苗"),
             row("GB", "Andy Burnham", "2026-07-20", "KR", "대통령", "이재명"),
             row("GB", "Andy Burnham", "2026-07-20", "US", "President", "Donald Trump"),
             row("JP", "高市早苗", "2026-02-18", "FR", "Président de la République",
-                "Emmanuel Macron"),
+                    "Emmanuel Macron"),
             row("JP", "高市早苗", "2026-02-18", "GB", "Prime Minister", "Keir Starmer"),
             row("JP", "高市早苗", "2026-02-18", "KR", "대통령", "이재명"),
             row("JP", "高市早苗", "2026-02-18", "US", "President", "Donald Trump"),
             row("KR", "이재명", "2025-06-04", "FR", "Président de la République",
-                "Emmanuel Macron"),
+                    "Emmanuel Macron"),
             row("KR", "이재명", "2025-06-04", "GB", "Prime Minister", "Keir Starmer"),
             row("KR", "이재명", "2025-06-04", "JP", "内閣総理大臣", "石破茂"),
             row("KR", "이재명", "2025-06-04", "US", "President", "Donald Trump"),
             row("US", "Donald Trump", "2025-01-20", "FR", "Président de la République",
-                "Emmanuel Macron"),
+                    "Emmanuel Macron"),
             row("US", "Donald Trump", "2025-01-20", "GB", "Prime Minister", "Keir Starmer"),
             row("US", "Donald Trump", "2025-01-20", "JP", "内閣総理大臣", "石破茂"),
             row("US", "Donald Trump", "2025-01-20", "KR", "대통령", "윤석열")
@@ -85,16 +85,16 @@ class HOG_SCHEMA_A_03_PersistenceIT {
                 )
                 .getResultList());
         assertThat(rows(list.stream()
-                                .map(r -> {
-                                    final var i = (Head) r[0];
-                                    final var o = (Head) r[1];
-                                    final var g = (Office) r[2];
-                                    return new Object[]{i.getOffice().getCountry(),
-                                            i.getName(), i.getTermStart(),
-                                            o.getOffice().getCountry(),
-                                            g.getHeadTitle(), o.getName()};
-                                })
-                                .toList()))
+                .map(r -> {
+                    final var i = (Head) r[0];
+                    final var o = (Head) r[1];
+                    final var g = (Office) r[2];
+                    return new Object[]{i.getOffice().getCountry(),
+                            i.getName(), i.getTermStart(),
+                            o.getOffice().getCountry(),
+                            g.getHeadTitle(), o.getName()};
+                })
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 
@@ -106,9 +106,9 @@ class HOG_SCHEMA_A_03_PersistenceIT {
             final var i = cq.from(Head.class);
             final var o = i.join(Head.class);
             o.on(cb.notEqual(o.get(Head_.country), i.get(Head_.country)),
-                 cb.lessThanOrEqualTo(o.get(Head_.termStart), i.get(Head_.termStart)),
-                 cb.or(cb.isNull(o.get(Head_.termEnd)),
-                       cb.greaterThanOrEqualTo(o.get(Head_.termEnd).as(String.class), i.get(Head_.termStart))));
+                    cb.lessThanOrEqualTo(o.get(Head_.termStart), i.get(Head_.termStart)),
+                    cb.or(cb.isNull(o.get(Head_.termEnd)),
+                            cb.greaterThanOrEqualTo(o.get(Head_.termEnd).as(String.class), i.get(Head_.termStart))));
             final var g = o.join(Head_.office);
             cq.select(cb.array(i, o, g))
                     .where(cb.isNull(i.get(Head_.termEnd)))
@@ -117,16 +117,16 @@ class HOG_SCHEMA_A_03_PersistenceIT {
                     .getResultList();
         });
         assertThat(rows(list.stream()
-                                .map(r -> {
-                                    final var i = (Head) r[0];
-                                    final var o = (Head) r[1];
-                                    final var g = (Office) r[2];
-                                    return new Object[]{i.getOffice().getCountry(),
-                                            i.getName(), i.getTermStart(),
-                                            o.getOffice().getCountry(),
-                                            g.getHeadTitle(), o.getName()};
-                                })
-                                .toList()))
+                .map(r -> {
+                    final var i = (Head) r[0];
+                    final var o = (Head) r[1];
+                    final var g = (Office) r[2];
+                    return new Object[]{i.getOffice().getCountry(),
+                            i.getName(), i.getTermStart(),
+                            o.getOffice().getCountry(),
+                            g.getHeadTitle(), o.getName()};
+                })
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 

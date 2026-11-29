@@ -64,15 +64,15 @@ public class Incumbent {
     @Override
     public String toString() {
         return super.toString() + '{' +
-               "country=" + country +
-               ",headKind=" + headKind +
-               ",headTitle=" + headTitle +
-               ",number=" + number +
-               ",termStart=" + termStart +
-               ",name=" + name +
-               ",party=" + party +
-               ",born=" + born +
-               '}';
+                "country=" + country +
+                ",headKind=" + headKind +
+                ",headTitle=" + headTitle +
+                ",number=" + number +
+                ",termStart=" + termStart +
+                ",name=" + name +
+                ",party=" + party +
+                ",born=" + born +
+                '}';
     }
 
     @Override

@@ -28,6 +28,6 @@
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
                                  ${persistence.schemaLocation}"
              version="${persistence.version}">
-  <persistence-unit name="metamodel"/>
+    <persistence-unit name="metamodel"/>
 </persistence>
 

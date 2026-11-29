@@ -100,7 +100,7 @@ class HOG_HEAD_I_05_PersistenceIT {
             final var h = cq.from(Head.class);
             final var lastTermEnd = cb.greatest(h.get(Head_.termEnd));
             cq.select(cb.array(h.get(Head_.country), h.get(Head_.name), h.get(Head_.born),
-                               lastTermEnd))
+                            lastTermEnd))
                     .where(cb.isNull(h.get(Head_.died)))
                     .groupBy(h.get(Head_.country), h.get(Head_.name), h.get(Head_.born))
                     .having(cb.equal(cb.count(h), cb.count(h.get(Head_.termEnd))))

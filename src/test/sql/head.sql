@@ -72,7 +72,7 @@ ORDER BY country ASC
 SELECT country, number, COUNT(*) AS terms, GROUP_CONCAT(name, ' / ' ORDER BY term_start) AS names
 FROM head
 GROUP BY country, number
-HAVING COUNT(*) > 1
+HAVING COUNT (*) > 1
 ORDER BY country ASC, number ASC
 ;
 
@@ -167,8 +167,7 @@ SELECT country, previous_name, previous_term_end, name, term_start
 FROM (SELECT country,
              name,
              term_start,
-             LAG(name) OVER (PARTITION BY country ORDER BY term_start)     AS previous_name,
-             LAG(term_end) OVER (PARTITION BY country ORDER BY term_start) AS previous_term_end
+             LAG(name) OVER (PARTITION BY country ORDER BY term_start)     AS previous_name, LAG(term_end) OVER (PARTITION BY country ORDER BY term_start) AS previous_term_end
       FROM head)
 WHERE previous_term_end > term_start
 ORDER BY country ASC, term_start ASC
@@ -341,5 +340,6 @@ FROM pragma_foreign_key_check
 
 -- the file is sound.
 -- ok
-PRAGMA integrity_check
+PRAGMA
+integrity_check
 ;

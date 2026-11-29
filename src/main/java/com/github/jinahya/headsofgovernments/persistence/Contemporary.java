@@ -74,13 +74,13 @@ public class Contemporary {
     @Override
     public String toString() {
         return super.toString() + '{' +
-               "countryLeft=" + countryLeft +
-               ",nameLeft=" + nameLeft +
-               ",countryRight=" + countryRight +
-               ",nameRight=" + nameRight +
-               ",overlapStart=" + overlapStart +
-               ",overlapEnd=" + overlapEnd +
-               '}';
+                "countryLeft=" + countryLeft +
+                ",nameLeft=" + nameLeft +
+                ",countryRight=" + countryRight +
+                ",nameRight=" + nameRight +
+                ",overlapStart=" + overlapStart +
+                ",overlapEnd=" + overlapEnd +
+                '}';
     }
 
     // --------------------------------------------------------------------------------- countryLeft

@@ -266,7 +266,7 @@ class Office_PersistenceTest {
 
         @DisplayName(
                 "SELECT e, MIN(h.termStart), MAX(h.termStart) FROM Office AS e JOIN e.heads AS h " +
-                "GROUP BY e")
+                        "GROUP BY e")
         @Nested
         class MinMaxTermStartOfHeadsTest {
 
@@ -302,7 +302,7 @@ class Office_PersistenceTest {
                     final var heads = root.join(Office_.heads);
                     final var termStart = heads.get(Head_.termStart);
                     query.select(builder.array(root, builder.least(termStart),
-                                               builder.greatest(termStart)))
+                                    builder.greatest(termStart)))
                             .groupBy(root);
                     return em.createQuery(query).getResultList();
                 });

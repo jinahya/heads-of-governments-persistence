@@ -254,8 +254,8 @@ class Head_NamedQuery_PersistenceTest {
                 final var root = query.from(Head.class);
                 query.select(root)
                         .where(builder.equal(root.get(Head_.office), office),
-                               builder.greaterThanOrEqualTo(root.get(Head_.termStart),
-                                                            termStartMinInclusive))
+                                builder.greaterThanOrEqualTo(root.get(Head_.termStart),
+                                        termStartMinInclusive))
                         .orderBy(builder.asc(root.get(Head_.termStart)));
                 return em.createQuery(query).getResultList();
             });
@@ -337,9 +337,9 @@ class Head_NamedQuery_PersistenceTest {
                 final var root = query.from(Head.class);
                 query.select(root)
                         .where(builder.equal(root.get(Head_.office), office),
-                               builder.or(builder.isNull(root.get(Head_.termEnd)),
-                                          builder.lessThan(root.get(Head_.termEnd),
-                                                           termEndMaxExclusive)))
+                                builder.or(builder.isNull(root.get(Head_.termEnd)),
+                                        builder.lessThan(root.get(Head_.termEnd),
+                                                termEndMaxExclusive)))
                         .orderBy(builder.desc(root.get(Head_.termEnd), Nulls.FIRST));
                 return em.createQuery(query).getResultList();
             });
@@ -374,7 +374,7 @@ class Head_NamedQuery_PersistenceTest {
             final var list = PersistenceTestUtils.applyEntityManager(em -> {
                 final var office = em.getReference(Office.class, officeCountry);
                 return em.createNamedQuery("Head.selectAllByOfficeAndBornGreaterThanOrEqualTo",
-                                           Head.class)
+                                Head.class)
                         .setParameter("office", office)
                         .setParameter("bornMinInclusive", bornMinInclusive)
                         .getResultList();
@@ -413,7 +413,7 @@ class Head_NamedQuery_PersistenceTest {
                 final var root = query.from(Head.class);
                 query.select(root)
                         .where(builder.equal(root.get(Head_.office), office),
-                               builder.ge(root.get(Head_.born), bornMinInclusive))
+                                builder.ge(root.get(Head_.born), bornMinInclusive))
                         .orderBy(builder.asc(root.get(Head_.born)));
                 return em.createQuery(query).getResultList();
             });
@@ -454,7 +454,7 @@ class Head_NamedQuery_PersistenceTest {
             final var list = PersistenceTestUtils.applyEntityManager(em -> {
                 final var office = em.getReference(Office.class, officeCountry);
                 return em.createNamedQuery("Head.selectAllByOfficeAndDiedNullOrLessThan",
-                                           Head.class)
+                                Head.class)
                         .setParameter("office", office)
                         .setParameter("diedMaxExclusive", diedMaxExclusive)
                         .getResultList();
@@ -493,8 +493,8 @@ class Head_NamedQuery_PersistenceTest {
                 final var root = query.from(Head.class);
                 query.select(root)
                         .where(builder.equal(root.get(Head_.office), office),
-                               builder.or(builder.isNull(root.get(Head_.died)),
-                                          builder.lessThan(root.get(Head_.died), diedMaxExclusive)))
+                                builder.or(builder.isNull(root.get(Head_.died)),
+                                        builder.lessThan(root.get(Head_.died), diedMaxExclusive)))
                         .orderBy(builder.desc(root.get(Head_.died), Nulls.FIRST));
                 return em.createQuery(query).getResultList();
             });

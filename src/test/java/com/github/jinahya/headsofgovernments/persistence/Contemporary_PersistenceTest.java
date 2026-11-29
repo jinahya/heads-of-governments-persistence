@@ -39,8 +39,7 @@ class Contemporary_PersistenceTest {
 
     private static List<Contemporary> selectAll() {
         return applyEntityManager(em -> {
-            @SuppressWarnings({"unchecked"})
-            final List<Object[]> rows = em.createNativeQuery(
+            @SuppressWarnings({"unchecked"}) final List<Object[]> rows = em.createNativeQuery(
                     """
                             SELECT country_left, name_left, country_right, name_right,
                                    overlap_start, overlap_end
@@ -48,7 +47,7 @@ class Contemporary_PersistenceTest {
             ).getResultList();
             return rows.stream()
                     .map(r -> new Contemporary((String) r[0], (String) r[1], (String) r[2], (String) r[3],
-                                               (String) r[4], (String) r[5]))
+                            (String) r[4], (String) r[5]))
                     .toList();
         });
     }

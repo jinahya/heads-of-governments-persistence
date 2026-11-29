@@ -58,9 +58,9 @@ class HOG_OFFICE_B_04_PersistenceIT {
                 )
                 .getResultList());
         assertThat(rows(list.stream()
-                                .map(o -> new Object[]{o.getCountry(), o.getHeadKind(),
-                                        o.getHeadTitle()})
-                                .toList()))
+                .map(o -> new Object[]{o.getCountry(), o.getHeadKind(),
+                        o.getHeadTitle()})
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 
@@ -77,9 +77,9 @@ class HOG_OFFICE_B_04_PersistenceIT {
                     .getResultList();
         });
         assertThat(rows(list.stream()
-                                .map(o -> new Object[]{o.getCountry(), o.getHeadKind(),
-                                        o.getHeadTitle()})
-                                .toList()))
+                .map(o -> new Object[]{o.getCountry(), o.getHeadKind(),
+                        o.getHeadTitle()})
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 

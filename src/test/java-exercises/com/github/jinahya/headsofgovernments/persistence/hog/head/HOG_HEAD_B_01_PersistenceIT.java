@@ -65,11 +65,11 @@ class HOG_HEAD_B_01_PersistenceIT {
                 .setParameter("dateText", "1960-01-01")
                 .getResultList());
         assertThat(rows(list.stream()
-                                .map(h -> new Object[]{h.getOffice().getCountry(),
-                                        h.getNumber(), h.getName(), h.getParty(),
-                                        h.getTermStart(),
-                                        h.getTermEnd()})
-                                .toList()))
+                .map(h -> new Object[]{h.getOffice().getCountry(),
+                        h.getNumber(), h.getName(), h.getParty(),
+                        h.getTermStart(),
+                        h.getTermEnd()})
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 
@@ -83,8 +83,8 @@ class HOG_HEAD_B_01_PersistenceIT {
             final var dateText = cb.parameter(String.class, "dateText");
             cq.select(h)
                     .where(cb.lessThanOrEqualTo(h.get(Head_.termStart), dateText),
-                           cb.or(cb.isNull(h.get(Head_.termEnd)),
-                                 cb.greaterThanOrEqualTo(h.get(Head_.termEnd), date)))
+                            cb.or(cb.isNull(h.get(Head_.termEnd)),
+                                    cb.greaterThanOrEqualTo(h.get(Head_.termEnd), date)))
                     .orderBy(cb.asc(h.get(Head_.country)));
             return em.createQuery(cq)
                     .setParameter("date", LocalDate.of(1960, 1, 1))
@@ -92,11 +92,11 @@ class HOG_HEAD_B_01_PersistenceIT {
                     .getResultList();
         });
         assertThat(rows(list.stream()
-                                .map(h -> new Object[]{h.getOffice().getCountry(),
-                                        h.getNumber(), h.getName(), h.getParty(),
-                                        h.getTermStart(),
-                                        h.getTermEnd()})
-                                .toList()))
+                .map(h -> new Object[]{h.getOffice().getCountry(),
+                        h.getNumber(), h.getName(), h.getParty(),
+                        h.getTermStart(),
+                        h.getTermEnd()})
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 

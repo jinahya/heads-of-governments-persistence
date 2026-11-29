@@ -69,9 +69,9 @@ class HOG_HEAD_B_10_PersistenceIT {
                 .setMaxResults(10)
                 .getResultList());
         assertThat(rows(list.stream()
-                                .map(h -> new Object[]{h.getNumber(), h.getName(),
-                                        h.getTermStart()})
-                                .toList()))
+                .map(h -> new Object[]{h.getNumber(), h.getName(),
+                        h.getTermStart()})
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 
@@ -83,7 +83,7 @@ class HOG_HEAD_B_10_PersistenceIT {
             final var h = cq.from(Head.class);
             cq.select(h)
                     .where(cb.equal(h.get(Head_.country),
-                                    cb.parameter(String.class, "country")))
+                            cb.parameter(String.class, "country")))
                     .orderBy(cb.asc(h.get(Head_.termStart)));
             return em.createQuery(cq)
                     .setParameter("country", "KR")
@@ -92,9 +92,9 @@ class HOG_HEAD_B_10_PersistenceIT {
                     .getResultList();
         });
         assertThat(rows(list.stream()
-                                .map(h -> new Object[]{h.getNumber(), h.getName(),
-                                        h.getTermStart()})
-                                .toList()))
+                .map(h -> new Object[]{h.getNumber(), h.getName(),
+                        h.getTermStart()})
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 

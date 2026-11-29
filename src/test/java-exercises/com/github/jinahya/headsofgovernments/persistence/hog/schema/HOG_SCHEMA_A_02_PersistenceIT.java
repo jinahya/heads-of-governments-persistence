@@ -67,14 +67,14 @@ class HOG_SCHEMA_A_02_PersistenceIT {
                 .setParameter("dateText", "1945-01-01")
                 .getResultList());
         assertThat(rows(list.stream()
-                                .map(r -> {
-                                    final var g = (Office) r[0];
-                                    final var h = (Head) r[2];
-                                    return new Object[]{g.getCountry(), g.getHeadTitle(), r[1],
-                                            h == null ? null : h.getTermStart(),
-                                            h == null ? null : h.getTermEnd()};
-                                })
-                                .toList()))
+                .map(r -> {
+                    final var g = (Office) r[0];
+                    final var h = (Head) r[2];
+                    return new Object[]{g.getCountry(), g.getHeadTitle(), r[1],
+                            h == null ? null : h.getTermStart(),
+                            h == null ? null : h.getTermEnd()};
+                })
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 
@@ -88,8 +88,8 @@ class HOG_SCHEMA_A_02_PersistenceIT {
             final var date = cb.parameter(LocalDate.class, "date");
             final var dateText = cb.parameter(String.class, "dateText");
             h.on(cb.lessThanOrEqualTo(h.get(Head_.termStart), dateText),
-                 cb.or(cb.isNull(h.get(Head_.termEnd)),
-                       cb.greaterThanOrEqualTo(h.get(Head_.termEnd), date)));
+                    cb.or(cb.isNull(h.get(Head_.termEnd)),
+                            cb.greaterThanOrEqualTo(h.get(Head_.termEnd), date)));
             cq.select(cb.array(g, cb.coalesce(h.get(Head_.name), "(vacant)"), h))
                     .orderBy(cb.asc(g.get(Office_.country)));
             return em.createQuery(cq)
@@ -98,14 +98,14 @@ class HOG_SCHEMA_A_02_PersistenceIT {
                     .getResultList();
         });
         assertThat(rows(list.stream()
-                                .map(r -> {
-                                    final var g = (Office) r[0];
-                                    final var h = (Head) r[2];
-                                    return new Object[]{g.getCountry(), g.getHeadTitle(), r[1],
-                                            h == null ? null : h.getTermStart(),
-                                            h == null ? null : h.getTermEnd()};
-                                })
-                                .toList()))
+                .map(r -> {
+                    final var g = (Office) r[0];
+                    final var h = (Head) r[2];
+                    return new Object[]{g.getCountry(), g.getHeadTitle(), r[1],
+                            h == null ? null : h.getTermStart(),
+                            h == null ? null : h.getTermEnd()};
+                })
+                .toList()))
                 .containsExactlyElementsOf(EXPECTED);
     }
 
