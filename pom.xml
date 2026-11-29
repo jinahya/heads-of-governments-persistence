@@ -402,7 +402,7 @@
         <!-- https://hibernate.org/orm/releases/ -->
         <!-- https://central.sonatype.com/artifact/org.hibernate.orm/hibernate-platform/versions -->
         <!-- Jakarta Persistence: 3.2 / Jakarta EE: 11 -->
-        <version.org.hibernate.orm>7.4.15.Final</version.org.hibernate.orm>
+        <version.org.hibernate.orm>7.4.17.Final</version.org.hibernate.orm>
         <!-- https://eclipse.dev/eclipselink/releases/index.html -->
         <!-- https://central.sonatype.com/artifact/org.eclipse.persistence/org.eclipse.persistence.jpa/versions -->
         <!-- Jakarta Persistence: 3.2 / Jakarta EE: 11; the metamodel processor only, not a provider -->
