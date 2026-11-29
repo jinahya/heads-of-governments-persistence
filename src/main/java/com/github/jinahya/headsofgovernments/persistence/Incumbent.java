@@ -98,6 +98,15 @@ public class Incumbent {
 
     // ----------------------------------------------------------------------------------- termStart
 
+    /**
+     * Returns the value of {@code termStart} attribute, parsed as a {@link LocalDate}. The
+     * attribute is mapped as the ISO-8601 text the view's {@code term_start} column holds; this
+     * method is the typed view of it, and is not mapped.
+     *
+     * @return the value of {@code termStart} attribute as a {@link LocalDate}; {@code null} when
+     * the attribute is {@code null}, as on a new instance.
+     * @see LocalDate#parse(CharSequence)
+     */
     @Transient
     public LocalDate getTermStartAsLocalDate() {
         return Optional.ofNullable(getTermStart()).map(LocalDate::parse).orElse(null);
@@ -109,6 +118,15 @@ public class Incumbent {
 
     // ---------------------------------------------------------------------------------------- born
 
+    /**
+     * Returns the value of {@code born} attribute as a {@link Year}. The attribute is mapped as the
+     * integer the view's {@code born} column holds; this method is the typed view of it, and is not
+     * mapped.
+     *
+     * @return the value of {@code born} attribute as a {@link Year}; {@code null} when the
+     * attribute is {@code null}, as on a new instance.
+     * @see Year#of(int)
+     */
     @Transient
     public Year getBornAsYear() {
         return Optional.ofNullable(getBorn()).map(Year::of).orElse(null);

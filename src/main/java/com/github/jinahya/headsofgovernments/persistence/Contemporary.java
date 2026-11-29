@@ -93,12 +93,30 @@ public class Contemporary {
 
     // -------------------------------------------------------------------------------- overlapStart
 
+    /**
+     * Returns the value of {@code overlapStart} attribute, parsed as a {@link LocalDate}. The
+     * attribute holds the ISO-8601 text the view's {@code overlap_start} column holds; this method
+     * is the typed view of it.
+     *
+     * @return the value of {@code overlapStart} attribute as a {@link LocalDate}; {@code null} when
+     * the attribute is {@code null}.
+     * @see LocalDate#parse(CharSequence)
+     */
     public LocalDate getOverlapStartAsLocalDate() {
         return Optional.ofNullable(getOverlapStart()).map(LocalDate::parse).orElse(null);
     }
 
     // ---------------------------------------------------------------------------------- overlapEnd
 
+    /**
+     * Returns the value of {@code overlapEnd} attribute, parsed as a {@link LocalDate}. The
+     * attribute holds the ISO-8601 text the view's {@code overlap_end} column holds; this method is
+     * the typed view of it.
+     *
+     * @return the value of {@code overlapEnd} attribute as a {@link LocalDate}; {@code null} when
+     * the attribute is {@code null}, as while both heads hold office.
+     * @see LocalDate#parse(CharSequence)
+     */
     public LocalDate getOverlapEndAsLocalDate() {
         return Optional.ofNullable(getOverlapEnd()).map(LocalDate::parse).orElse(null);
     }
